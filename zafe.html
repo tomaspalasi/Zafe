@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zafé - Tu seguro contra la vergüenza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&family=Lexend+Zetta:wght@100..900&family=Poiret+One&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700;1,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: transparent;
+            transition: all 0.3s ease;
+            padding: 1rem 1.5rem;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 2rem;
+            width: auto;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4A8FA0;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #E8603A;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .cta-button {
+            display: none;
+            background: #E8603A;
+            color: white;
+            padding: 0.625rem 1.25rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .cta-button:hover {
+            background: #d4522e;
+            transform: scale(1.05);
+        }
+
+        @media (min-width: 768px) {
+            .cta-button {
+                display: inline-flex;
+            }
+        }
+
+        /* Secciones */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 3rem;
+            }
+        }
+
+        /* Hero Section */
+
+        #hero {
+            background-color: #B8C8CC;
+            background-image: url("https://lh3.googleusercontent.com/d/15nLliqSdLVm_zTSqQgIiPFwRhWoTTv5e");
+            background-size: cover; 
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .hero-text {
+            flex: 1;
+            z-index: 10;
+        }
+
+        .hero-logo {
+            width: clamp(12rem, 25vw, 40rem);
+            height: auto;
+            margin-bottom: 2rem;
+            animation: slideInLeft 0.9s ease-out;
+        }
+
+        .hero-tagline {
+            color: #E8603A;
+            font-weight: bold;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .btn-primary {
+            background: #E8603A;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(232, 96, 58, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #d4522e;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #4A8FA0;
+            padding: 1rem 2rem;
+            border: 2px solid #4A8FA0;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #4A8FA0;
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            animation: slideInRight 0.9s ease-out 0.2s both;
+        }
+
+        .hero-image img {
+            width: 180%;
+            max-width: 200%;
+            object-fit: cover;
+            border-radius: 1rem;
+            max-height: 80vh;
+        }
+
+        /* Sección ¿Qué es Zafé? */
+        #que-es {
+            background-color: #E8603A;
+        }
+
+        .que-es-content {
+            position: relative;
+            z-index: 10;
+            max-width: 50rem;
+        }
+
+        .que-es-content h2 {
+            color: white;
+            font-weight: 900;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .que-es-content p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .que-es-content strong {
+            font-weight: 900;
+        }
+
+        .que-es-content em {
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .logo-bg {
+            position: absolute;
+            right: 30%;
+            top: 60%;
+            transform: translateY(-50%) translateX(25%);
+            pointer-events: none;
+            rotate: 20deg;
+            width: clamp(20rem, 40vw, 50rem);
+            height: auto;
+        }
+
+        .logo-bg img {
+            width: clamp(20rem, 40vw, 50rem);
+            height: auto;
+        }
+
+        /* Sección Origen */
+        #origen {
+            background-image: url('https://lh3.googleusercontent.com/d/1GToqwGxw5qvzCTLJ4rBYC2EkgCCWCN7U');
+            background-size: cover;
+            background-position: center;
+        }
+
+        #origen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(74, 143, 160, 0.82);
+            z-index: 1;
+        }
+
+        .origen-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .origen-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .origen-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+
+        .origen-left h2 {
+            color: rgba(255, 255, 255, 0.3);
+            font-weight: 900;
+            font-size: clamp(4rem, 10vw, 9rem);
+            line-height: 1;
+            margin-bottom: 3rem;
+        }
+
+        .origen-item {
+            margin-bottom: 2rem;
+        }
+
+        .origen-item h3 {
+            color: white;
+            font-weight: 900;
+            font-size: clamp(2rem, 5vw, 4.5rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .origen-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1rem, 1.8vw, 1.3rem);
+        }
+
+        .origen-item strong {
+            font-weight: 900;
+        }
+
+        .origen-right {
+            padding-top: 4rem;
+        }
+
+        .origen-right p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            margin-bottom: 2rem;
+        }
+
+        .origen-box {
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: inline-block;
+        }
+
+        .origen-box p {
+            color: white;
+            font-weight: 900;
+            font-style: italic;
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .origen-box .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        /* Sección Misión */
+        #mision {
+            background-color: #4A8FA0;
+        }
+
+        .mision-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .mision-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .mision-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .mision-text h2 {
+            font-weight: 900;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.2;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .mision-text h2 em {
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .mision-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .mision-quote {
+            border-left: 4px solid rgba(255, 255, 255, 0.4);
+            padding-left: 1.5rem;
+        }
+
+        .mision-quote p {
+            color: white;
+            font-weight: 900;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            line-height: 1.3;
+        }
+
+        .mision-card {
+            background-color:#f7b8a0; 
+            backdrop-filter: blur(8px);
+            border-radius: 1.875rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+        }
+
+        .mision-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mision-card-header img {
+            height: 2.5rem;
+            width: auto;
+        }
+
+        .mision-card-header span {
+            color: white;
+            font-weight: 900;
+            font-size: 1.25rem;
+        }
+
+        .mision-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mision-item {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .mision-item-check {
+            color: #E8603A;
+            font-weight: 900;
+            font-size: 1.125rem;
+            margin-top: 0.125rem;
+            flex-shrink: 0;
+        }
+
+        .mision-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        .mision-card-button {
+            margin-top: 2rem;
+        }
+
+        .mision-card-button a {
+            display: inline-flex;
+            background: #E8603A;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .mision-card-button a:hover {
+            background: #d4522e;
+            transform: scale(1.05);
+        }
+
+        .logo-bg-mision {
+            position: absolute;
+            right: 2rem;
+            top: 2rem;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .logo-bg-mision img {
+            width: clamp(15rem, 30vw, 35rem);
+            height: auto;
+        }
+
+        /* Sección Planes */
+        #planes {
+            background-color: #E8603A;
+        }
+
+        .planes-content {
+            position: relative;
+            z-index: 10;
+            max-width: 50rem;
+        }
+
+        .planes-content h2 {
+            color: white;
+            font-weight: 900;
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .planes-content p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .planes-content strong {
+            font-weight: 900;
+        }
+
+        .planes-content em {
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        .logo-bg {
+            position: absolute;
+            right: 30%;
+            top: 60%;
+            transform: translateY(-50%) translateX(25%);
+            pointer-events: none;
+            rotate: 20deg;
+            width: clamp(20rem, 40vw, 50rem);
+            height: auto;
+        }
+
+        .logo-bg img {
+            width: clamp(20rem, 40vw, 50rem);
+            height: auto;
+        }
+        
+        .planes-grid {
+          display: grid;
+          align-items: center;
+        }
+
+        .planes-cards{
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 40px;
+          width: 100%;
+          max-width: 1600px;
+        }
+
+        .plan-card-1{
+            background-color:#f7b8a0; 
+            backdrop-filter: blur(8px);
+            border-radius: 1.875rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+        }
+
+        .plan-card-2{
+            background-color:#e5f9ff; 
+            backdrop-filter: blur(8px);
+            border-radius: 1.875rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+        }
+
+        .plan-card-3{
+            background-color:#cfd8e2; 
+            backdrop-filter: blur(8px);
+            border-radius: 1.875rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+        }
+
+        .plan-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .plan-card-header span {
+            color: #5795a1;
+            font-weight: 900;
+            font-size: 1.6rem;
+            font-family: 'Quicksand', sans-serif;;
+        }
+
+        .plan-item h4 {
+            color: #5795a1;
+            font-size: 1.05rem;
+        }
+
+        .plan-item p {
+            color: #2d3142;
+            font-size: 1.05rem;
+        }
+
+        .plan-level-1 {
+          display: flex;
+          padding: 2%;
+          border-radius: 5px;
+          background-color: #bfc0c0;
+          font-weight: 800;
+          color: white;
+          justify-content: flex-end;
+          justify-self: end;
+        }
+
+        .plan-level-2 {
+          display: flex;
+          padding: 2%;
+          border-radius: 5px;
+          background-color: #ec6645;
+          font-weight: 800;
+          color: white;
+          justify-content: flex-end;
+          justify-self: end;
+        }
+
+        .plan-level-3 {
+          display: flex;
+          padding: 2%;
+          border-radius: 5px;
+          background-color: #2d3142;
+          font-weight: 800;
+          color: white;
+          justify-content: flex-end;
+          justify-self: end;
+        }
+
+        .plan-card-button {
+            margin-top: 2rem;
+        }
+
+        .plan-card-button a {
+            display: flex;
+            justify-content: center;
+            background: #E8603A;
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .plan-card-button a:hover {
+            background: #d4522e;
+            transform: scale(1.05);
+        }
+        @media (max-width: 1024px) {
+            .planes-grid {
+                grid-template-columns: 1fr;
+            }
+            .planes-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sección Contacto */
+        #contacto {
+            background-color: #E8603A;
+            min-height: 60vh;
+        }
+
+        .contacto-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+
+        .contacto-content h2 {
+            color: white;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .contacto-content p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 2.5rem;
+        }
+
+        .contacto-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-white {
+            background: white;
+            color: #E8603A;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-white:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: scale(1.05);
+        }
+
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            padding: 1rem 2.5rem;
+            border: 2px solid white;
+            border-radius: 9999px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: #E8603A;
+        }
+
+        .logo-bg-contacto {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translateX(-50%) translateY(-50%);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .logo-bg-contacto img {
+            width: clamp(20rem, 50vw, 60rem);
+            height: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2d6b7a;
+            padding: 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                flex-direction: row;
+            }
+        }
+
+        .footer-logo img {
+            height: 2rem;
+            width: auto;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Animaciones */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        .fade-in.delay-1 {
+            animation-delay: 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="Zafé Logo">
+            </a>
+            <div class="nav-links">
+                <a href="#que-es">¿Qué es?</a>
+                <a href="#origen">Origen</a>
+                <a href="#mision">Misión</a>
+                <a href="#planes">Planes</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <a href="#contacto" class="cta-button">Quiero zafar</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container" id="hero-container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="Zafé" class="hero-logo">
+                    <p class="hero-tagline">Tu nuevo seguro contra la vergüenza.</p>
+                    <div class="hero-buttons">
+                        <a href="#que-es" class="btn-primary">Conocé Zafé</a>
+                        <a href="#mision" class="btn-secondary">Nuestra misión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ¿Qué es Zafé? Section -->
+    <section id="que-es">
+        <div class="logo-bg">
+            <img src="https://lh3.googleusercontent.com/d/1lDHrHCq6c3ZzyxKRk_lmrBK7eU4xEzxl" alt="">
+        </div>
+        <div class="container">
+            <div class="que-es-content fade-in">
+                <h2>¿Qué es Zafé?</h2>
+                <p>
+                    En un mundo donde todo queda registrado en la memoria,
+                    <strong>tu dignidad es el activo más frágil</strong>. Zafé es el
+                    primer seguro que te da permiso para equivocarte. Viví libre y sin vueltas; si metés la
+                    pata, con nosotros <em>zafás.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Origen Section -->
+    <section id="origen">
+        <div class="container">
+            <div class="origen-content">
+                <div class="origen-grid">
+                    <div class="origen-left">
+                        <h2>Origen</h2>
+                        <div class="origen-item">
+                          <br>
+                            <p><strong>La "S" que se lee como la "Z" de zafar.</strong> Un guiño visual a nuestra identidad.</p>
+                        </div>
+                        <div class="origen-item">
+                          <br>
+                            <h2>La tilde</h2>
+                        </div>
+                    </div>
+                    <div class="origen-right">
+                        <p>En inglés, <strong>"Safe"</strong> es seguro. En Argentino, <strong><em>"Zafé"</em></strong> es una expresión de alivio.</p>
+                        <div class="origen-left">
+                          <h2>La "S"</h2>
+                        </div>
+                        <p>No es solo una tilde; <strong>es un suspiro de alivio.</strong> El remate visual que simboliza la tranquilidad de estar protegido.</p>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Misión Section -->
+    <section id="mision">
+        <div class="logo-bg-mision">
+            <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="">
+        </div>
+        <div class="container">
+            <div class="mision-content">
+                <div class="mision-grid">
+                    <div class="mision-text">
+                        <h2>Nuestra <em>Misión</em></h2>
+                        <p>Garantizar que el miedo al ridículo no te impida vivir con libertad. Existimos para que puedas arriesgarte sabiendo que, si algo sale mal, nosotros somos el telón que cae justo a tiempo para salvar la escena.</p>
+                        <div class="mision-quote">
+                            <p>"…Arriésguese a ser usted mismo. Nosotros nos encargamos de las consecuencias sociales."</p>
+                        </div>
+                    </div>
+                    <div class="mision-card">
+                        <div class="mision-card-header">
+                            <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="">
+                            <span>te cubre</span>
+                        </div>
+                        <div class="mision-items">
+                            <div class="mision-item">
+                                <span class="mision-item-check">✓</span>
+                                <p>Metiste la pata en una reunión</p>
+                            </div>
+                            <div class="mision-item">
+                                <span class="mision-item-check">✓</span>
+                                <p>Dijiste algo que no debías</p>
+                            </div>
+                            <div class="mision-item">
+                                <span class="mision-item-check">✓</span>
+                                <p>Tu foto viral no era la que querías</p>
+                            </div>
+                            <div class="mision-item">
+                                <span class="mision-item-check">✓</span>
+                                <p>Te equivocaste y el mundo lo vio</p>
+                            </div>
+                        </div>
+                        <div class="mision-card-button">
+                            <a href="#contacto">Quiero zafarme →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Planes Section -->
+        <section id="planes">
+          <div class="logo-bg-mision">
+              <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="">
+          </div>
+          <div class="container">
+              <div class="mision-content">
+                  <div class="planes-grid">
+                      <div class="mision-text">
+                          <h2>Tenemos <em>Planes</em> para vos</h2>
+                          <p>Polizas contra los siniestros sociales</p>
+                      </div>
+                      <div class="planes-cards">
+                        <div class="plan-card-1">
+                          <div class="plan-card-header">
+                            <span>Plan Tragame Tierra</span>
+                          </div>
+                          <div class="plan-item">
+                            <h4>Cobertura Caída en Publico</h4>
+                            <p>Asistencia post-tropiezo para recuperar el aura.</p>
+                          </div>
+                          <div class="plan-level-1">ESTÁNDAR</div>
+                          <div class="plan-item">
+                            <h4>Escudo Anti-Silencio</h4>
+                            <p>Intervención para rescatar citas en caída libre.</p>
+                          </div>
+                          <div class="plan-level-2">ALTO</div>
+                          <div class="plan-item">
+                            <h4>Protocolo Mamá-Jefa</h4>
+                            <p>Gestión de crisis por confusiones de identidad.</p>
+                          </div>
+                          <div class="plan-level-2">ALTO</div>
+                          <div class="plan-card-button">
+                              <a href="#contacto">Quiero zafarme →</a>
+                          </div>
+                      </div>
+                      <div class="plan-card-2">
+                        <div class="plan-card-header">
+                            <span>Plan Dignidad de Hierro</span>
+                        </div>
+                        <div class="plan-item">
+                          <h4>Cobertura Caída en Publico</h4>
+                          <p>Asistencia post-tropiezo para recuperar el aura.</p>
+                        </div>
+                        <div class="plan-level-1">ESTÁNDAR</div>
+                        <div class="plan-item">
+                          <h4>Escudo Anti-Silencio</h4>
+                          <p>Intervención para rescatar citas en caída libre.</p>
+                        </div>
+                        <div class="plan-level-2">ALTO</div>
+                        <div class="plan-item">
+                          <h4>Protocolo Mamá-Jefa</h4>
+                          <p>Gestión de crisis por confusiones de identidad.</p>
+                        </div>
+                        <div class="plan-level-2">ALTO</div>
+                        <div class="plan-item">
+                          <h4>Guionista de Emergencia</h4>
+                          <p>Asistencia en tiempo real para salvar un mal chiste.</p>
+                        </div>
+                        <div class="plan-level-2">ALTO</div>
+                        <div class="plan-card-button">
+                            <a href="#contacto">Quiero zafarme →</a>
+                        </div>
+                      </div>
+                      <div class="plan-card-3">
+                        <div class="plan-card-header">
+                            <span>Plan Exilio Voluntario</span>
+                        </div>
+                        <div class="plan-item">
+                          <h4>Cobertura Caída en Publico</h4>
+                          <p>Asistencia post-tropiezo para recuperar el aura.</p>
+                        </div>
+                        <div class="plan-level-1">ESTÁNDAR</div>
+                        <div class="plan-item">
+                          <h4>Escudo Anti-Silencio</h4>
+                          <p>Intervención para rescatar citas en caída libre.</p>
+                        </div>
+                        <div class="plan-level-2">ALTO</div>
+                        <div class="plan-item">
+                          <h4>Protocolo Mamá-Jefa</h4>
+                          <p>Gestión de crisis por confusiones de identidad.</p>
+                        </div>
+                        <div class="plan-level-2">ALTO</div>
+                        <div class="plan-item">
+                          <h4>Guionista de Emergencia</h4>
+                          <p>Asistencia en tiempo real para salvar un mal chiste.</p>
+                        </div>
+                        <div class="plan-level-2">ALTO</div>
+                        <div class="plan-item">
+                          <h4>Borrado Remoto 3AM</h4>
+                          <p>Eliminación de conteniudo digital arrepentible.</p>
+                        </div>
+                        <div class="plan-level-3">CRÍTICO</div>
+                        <div class="plan-card-button">
+                            <a href="#contacto">Quiero zafarme →</a>
+                        </div>
+                      </div>
+                    </div>                      
+                  </div>
+              </div>
+          </div>
+      </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto">
+        <div class="logo-bg-contacto">
+            <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="">
+        </div>
+        <div class="container">
+            <div class="contacto-content fade-in">
+                <h2>¿Listo para vivir sin miedo al ridículo?</h2>
+                <p>Unite a Zafé y empezá a vivir con libertad. Si la cagás, nosotros te cubrimos.</p>
+                <div class="contacto-buttons">
+                    <a href="mailto:hola@zafe.com.ar" class="btn-white">Contactanos</a>
+                    <a href="#que-es" class="btn-outline-white">Saber más</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://lh3.googleusercontent.com/d/1d_ug1fCtE1b-O39g5GP8tU-iUA8jyyvj" alt="Zafé">
+            </div>
+            <p class="footer-text">© 2026 Zafé · Tu seguro contra la vergüenza</p>
+            <div class="footer-links">
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer para animaciones
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '-100px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.que-es-content, .contacto-content').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
